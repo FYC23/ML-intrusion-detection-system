@@ -1,0 +1,29 @@
+[Unit]
+Description=ML-IDS Real-time Intrusion Detection
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/ml-ids
+ExecStart=/home/pi/ml-ids/.venv/bin/python scripts/deploy.py \
+    --iface wlan0 \
+    --model-dir models/nfstream \
+    --log-file /var/log/ml-ids/alerts.jsonl \
+    --threshold 0.7
+Restart=on-failure
+RestartSec=10s
+StandardOutput=journal
+StandardError=journal
+
+# Security hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/log/ml-ids
+ReadOnlyPaths=/home/pi/ml-ids
+
+[Install]
+WantedBy=multi-user.target

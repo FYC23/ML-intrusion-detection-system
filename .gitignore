@@ -1,0 +1,25 @@
+.worktrees/
+*.egg-info/
+dist/
+build/
+__pycache__/
+*.py[cod]
+.venv/
+# Trained runs under models/ — ignore bulky / machine-local files only.
+# Small JSON (e.g. best_params.json, hyperparams.json) can be committed.
+models/**/lgbm_ids.pkl
+models/**/preprocessor.pkl
+models/**/study.db
+models/**/tuning_history.json
+.pytest_cache/
+
+# Dataset files — CSVs are not tracked
+data/*
+!data/.gitkeep
+
+# React frontend build artifacts
+web/dist/
+web/node_modules/
+
+# Simulator generated artifacts
+models/**/simulator_prototypes.json

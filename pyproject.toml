@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-ids"
+version = "0.1.0"
+description = "LightGBM multi-class intrusion detection on UNSW-NB15 (Phase A)"
+requires-python = ">=3.11, <3.12"
+dependencies = [
+    "pandas==2.2.2",
+    "numpy==1.26.4",
+    "scikit-learn==1.5.0",
+    "lightgbm==4.3.0",
+    "joblib==1.4.2",
+    "matplotlib==3.9.0",
+    "seaborn==0.13.2",
+    "pytest==8.2.0",
+    "pytest-cov==5.0.0",
+    "optuna>=3.6.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ipykernel==6.29.5",
+]
+# Flow capture / Phase B probe & Pi deployment (native deps; install only when needed)
+pi = [
+    "nfstream>=6.5.0",
+]
+# Attack simulator demo server
+simulator = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "httpx>=0.27.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
